@@ -1,117 +1,42 @@
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap");
+
 :root {
-  --text: #e5e7eb;
-  --text-h: #ffffff;
-
-  /* DARK BACKGROUND (high contrast for white text) */
-  --bg: linear-gradient(to right, #0f2027, #203a43, #2c5364);
-
-  --border: #2e303a;
-  --code-bg: #1f2028;
-  --accent: #38bdf8;
-  --accent-bg: rgba(56, 189, 248, 0.15);
-  --accent-border: rgba(56, 189, 248, 0.5);
-  --social-bg: rgba(47, 48, 58, 0.5);
-
-  --shadow:
-    rgba(0, 0, 0, 0.4) 0 10px 15px -3px,
-    rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color: var(--text);
-  background: var(--bg);
+  font-family: "Noto Sans KR", sans-serif;
+  color: #f2f0e9;
+  background: #111210;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --bg: #111210;
+  --surface: #191a18;
+  --paper: #f2f0e9;
+  --ink: #161714;
+  --text: #f2f0e9;
+  --muted: #b8b7b0;
+  --line: #353732;
+  --accent: #98a68e;
+  --accent-dark: #33402f;
 }
 
-/* Responsive */
-@media (max-width: 1024px) {
-  :root {
-    font-size: 16px;
-  }
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
 }
 
-/* BODY */
 body {
   margin: 0;
+  min-width: 320px;
   min-height: 100vh;
   background: var(--bg);
 }
 
-/* ROOT CONTAINER */
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-
-  /* DARK GLASS EFFECT */
-  background: rgba(0, 0, 0, 0.4);
-  backdrop-filter: blur(10px);
-}
-
-/* HEADINGS */
-h1,
-h2 {
-  font-family: var(--heading);
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  margin: 32px 0;
-}
-
-h2 {
-  font-size: 24px;
-}
-
-/* TEXT */
-p {
-  margin: 0;
-}
-
-/* CODE */
-code {
-  font-family: var(--mono);
-  padding: 4px 8px;
-  border-radius: 4px;
-  background: var(--code-bg);
-  color: var(--text-h);
-}
-/* CENTER THE APP */
-#root {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 100vh;
-}
-
-/* LOGIN BOX */
-.login-container {
-  width: 350px;
-  padding: 30px;
-  border-radius: 12px;
-  background: rgba(0, 0, 0, 0.5);
-  color: white;
-  text-align: center;
-}
-
-/* FIX HEADING CUT */
-.login-container h1 {
-  font-size: 26px;
-  margin-bottom: 10px;
-  line-height: 1.3;
-  word-wrap: break-word;
-}
-
-.login-container p {
-  margin-bottom: 20px;
-  color: #ccc;
-} 
+body, button, input { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+a { color: inherit; }
+button, input { border-radius: 0; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+::selection { color: var(--ink); background: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+#root { min-height: 100vh; }
