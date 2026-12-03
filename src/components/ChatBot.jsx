@@ -1,8 +1,9 @@
 import { useState } from "react";
+import { formatCurrency } from "../utils/booking";
 
 function ChatBot({ event }) {
   const [messages, setMessages] = useState([
-    { sender: "bot", text: "Hi! I am EventBot. Ask me about ticket price, venue, time, or tickets." },
+    { sender: "bot", text: "안녕하세요. 기능 시연용 안내입니다. 예시 공연의 가격, 장소, 시간, 잔여 티켓을 물어보세요." },
   ]);
 
   const [input, setInput] = useState("");
@@ -10,27 +11,27 @@ function ChatBot({ event }) {
   const getBotReply = (question) => {
     const q = question.toLowerCase();
 
-    if (q.includes("price")) {
-      return `Ticket price is ₹${event.ticketPrice}.`;
+    if (q.includes("price") || q.includes("가격")) {
+      return `티켓 가격은 ${formatCurrency(event.ticketPrice)}입니다.`;
     }
 
-    if (q.includes("venue") || q.includes("location")) {
-      return `The event venue is ${event.venue}.`;
+    if (q.includes("venue") || q.includes("location") || q.includes("장소")) {
+      return `예시 공연 장소는 ${event.venue}입니다.`;
     }
 
-    if (q.includes("time") || q.includes("date")) {
-      return `The event is scheduled on ${event.dateTime}.`;
+    if (q.includes("time") || q.includes("date") || q.includes("시간") || q.includes("일시")) {
+      return `예시 공연 일시는 ${event.dateTime}입니다.`;
     }
 
-    if (q.includes("ticket")) {
-      return `Currently ${event.availableTickets} tickets are available.`;
+    if (q.includes("ticket") || q.includes("티켓")) {
+      return `현재 시연 데이터상 ${event.availableTickets}장의 티켓이 남아 있습니다.`;
     }
 
-    if (q.includes("department")) {
-      return `This event is organized by ${event.departmentName}.`;
+    if (q.includes("department") || q.includes("주최")) {
+      return `예시 공연의 주최는 ${event.departmentName}입니다.`;
     }
 
-    return "Sorry, I can answer only about event price, venue, date, department, and tickets.";
+    return "가격, 장소, 일시, 주최, 티켓에 관해 질문해 주세요.";
   };
 
   const handleSend = () => {
@@ -44,8 +45,8 @@ function ChatBot({ event }) {
   };
 
   return (
-    <div className="chatbot">
-      <h2>Event Chatbot</h2>
+    <div className="chatbot page-surface">
+      <h2>공연 안내 도우미</h2>
 
       <div className="chat-window">
         {messages.map((msg, index) => (
@@ -58,12 +59,12 @@ function ChatBot({ event }) {
       <div className="chat-input">
         <input
           type="text"
-          placeholder="Ask about event..."
+          placeholder="예: 티켓 가격이 얼마야?"
           value={input}
           onChange={(e) => setInput(e.target.value)}
         />
 
-        <button onClick={handleSend}>Send</button>
+        <button onClick={handleSend}>보내기</button>
       </div>
     </div>
   );

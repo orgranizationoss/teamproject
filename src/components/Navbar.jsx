@@ -1,19 +1,36 @@
-import { Link } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
+import useAuth from "../auth/useAuth";
 
 function Navbar() {
-  return (
-    <nav className="navbar">
-      <h2 className="logo">Event Booking</h2>
+  const { isAuthenticated, logout } = useAuth();
+  const navigate = useNavigate();
 
-      <div className="nav-links">
-        <Link to="/home">Home</Link>
-        <Link to="/event">Event</Link>
-        <Link to="/booking">Book</Link>
-        <Link to="/map">Map</Link>
-        <Link to="/chatbot">Chatbot</Link>
-        <Link to="/">Logout</Link>
+  const handleLogout = () => {
+    logout();
+    navigate("/");
+  };
+
+  return (
+    <header className="navbar">
+      <Link className="logo" to="/">Campus Stage</Link>
+
+      <nav className="nav-links" aria-label="주요 메뉴">
+        <NavLink to="/" end>홈</NavLink>
+        <a href="/#clubs">동아리</a>
+        <NavLink to="/event">공연</NavLink>
+        <NavLink to="/map">장소</NavLink>
+        <NavLink to="/chatbot">문의</NavLink>
+      </nav>
+
+      <div className="nav-actions">
+        <Link className="booking-link" to="/booking">예약하기</Link>
+        {isAuthenticated ? (
+          <button className="nav-auth-button" type="button" onClick={handleLogout}>로그아웃</button>
+        ) : (
+          <Link className="nav-auth-link" to="/login">로그인</Link>
+        )}
       </div>
-    </nav>
+    </header>
   );
 }
 

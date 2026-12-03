@@ -1,13 +1,15 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import BookingPriceSummary from "./BookingPriceSummary";
+import TicketQuantitySelector from "./TicketQuantitySelector";
 
 function BookingForm({ event, onBooking }) {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     department: "",
-    tickets: "",
   });
+  const [quantity, setQuantity] = useState(event.availableTickets > 0 ? 1 : 0);
 
   const [error, setError] = useState("");
   const [otp, setOtp] = useState("");
@@ -28,25 +30,23 @@ function BookingForm({ event, onBooking }) {
   };
 
   const validateForm = () => {
-    const tickets = Number(formData.tickets);
-
-    if (!formData.name || !formData.email || !formData.department || !formData.tickets) {
-      setError("All fields are mandatory.");
+    if (!formData.name || !formData.email || !formData.department) {
+      setError("모든 신청자 정보를 입력해 주세요.");
       return false;
     }
 
     if (!validateEmail(formData.email)) {
-      setError("Enter a valid email.");
+      setError("올바른 이메일 주소를 입력해 주세요.");
       return false;
     }
 
-    if (tickets <= 0) {
-      setError("Tickets must be positive.");
+    if (quantity <= 0 || event.availableTickets <= 0) {
+      setError("현재 예약 가능한 티켓이 없습니다.");
       return false;
     }
 
-    if (tickets > event.availableTickets) {
-      setError("Not enough tickets available.");
+    if (quantity > event.availableTickets) {
+      setError("남은 티켓보다 많은 수량을 선택할 수 없습니다.");
       return false;
     }
 
@@ -66,12 +66,12 @@ function BookingForm({ event, onBooking }) {
     e.preventDefault();
 
     if (!otpGenerated) {
-      setError("Generate OTP first.");
+      setError("먼저 인증번호를 생성해 주세요.");
       return;
     }
 
     if (enteredOtp !== otp) {
-      setError("Invalid OTP.");
+      setError("인증번호가 일치하지 않습니다.");
       return;
     }
 
@@ -79,7 +79,7 @@ function BookingForm({ event, onBooking }) {
       name: formData.name,
       email: formData.email,
       department: formData.department,
-      tickets: Number(formData.tickets),
+      tickets: quantity,
     });
 
     navigate("/confirmation");
@@ -88,9 +88,9 @@ function BookingForm({ event, onBooking }) {
       name: "",
       email: "",
       department: "",
-      tickets: "",
     });
 
+    setQuantity(event.availableTickets - quantity > 0 ? 1 : 0);
     setOtp("");
     setEnteredOtp("");
     setOtpGenerated(false);
@@ -98,26 +98,40 @@ function BookingForm({ event, onBooking }) {
 
   return (
     <div className="card">
-      <h2>Book Tickets</h2>
+      <h2>공연 티켓 예약</h2>
 
-      {error && <p className="error">{error}</p>}
+      {error && <p className="error" role="alert">{error}</p>}
 
       <form onSubmit={handleSubmit}>
-        <input name="name" placeholder="Name" value={formData.name} onChange={handleChange} />
-        <input name="email" placeholder="Email" value={formData.email} onChange={handleChange} />
-        <input name="department" placeholder="Department" value={formData.department} onChange={handleChange} />
-        <input name="tickets" type="number" placeholder="Tickets" value={formData.tickets} onChange={handleChange} />
+        <input name="name" placeholder="이름" value={formData.name} onChange={handleChange} />
+        <input name="email" type="email" placeholder="이메일" value={formData.email} onChange={handleChange} />
+        <input name="department" placeholder="학부 또는 소속" value={formData.department} onChange={handleChange} />
 
-        <button type="button" onClick={generateOtp}>Generate OTP</button>
+        <TicketQuantitySelector
+          quantity={quantity}
+          maxQuantity={event.availableTickets}
+          onQuantityChange={setQuantity}
+        />
+
+        <BookingPriceSummary
+          unitPrice={event.ticketPrice}
+          quantity={quantity}
+        />
+
+        <button type="button" onClick={generateOtp} disabled={event.availableTickets <= 0}>
+          인증번호 생성
+        </button>
 
         {otpGenerated && (
-          <>
-            <p>OTP: {otp}</p>
-            <input placeholder="Enter OTP" value={enteredOtp} onChange={(e) => setEnteredOtp(e.target.value)} />
-          </>
+          <div className="otp-section">
+            <p>테스트용 인증번호: <strong>{otp}</strong></p>
+            <input placeholder="인증번호 입력" value={enteredOtp} onChange={(e) => setEnteredOtp(e.target.value)} />
+          </div>
         )}
 
-        <button type="submit">Confirm Booking</button>
+        <button type="submit" disabled={event.availableTickets <= 0}>
+          예약 확정
+        </button>
       </form>
     </div>
   );

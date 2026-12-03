@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { useState } from "react";
 import "./App.css";
 
@@ -9,61 +9,75 @@ import BookingPage from "./pages/BookingPage";
 import Confirmation from "./pages/Confirmation";
 import MapPage from "./pages/MapPage";
 import ChatPage from "./pages/ChatPage";
+import { calculateTotal } from "./utils/booking";
+import AuthProvider from "./auth/AuthProvider";
+import RequireAuth from "./auth/RequireAuth";
 
 function App() {
   const [event, setEvent] = useState({
-    eventName: "TechSpark 2026",
-    departmentName: "Department of Computer Science and Engineering",
-    dateTime: "15 May 2026, 10:00 AM",
-    venue: "Convocation Hall, Vel Tech University",
-    ticketPrice: 100,
+    eventName: "예약 기능 시연용 예시 공연",
+    departmentName: "Campus Stage 데모",
+    dateTime: "일정 미정",
+    venue: "장소 미정",
+    ticketPrice: 10000,
     availableTickets: 50,
   });
 
   const [bookingSummary, setBookingSummary] = useState(null);
 
   const handleBooking = (bookingData) => {
-    const bookingId = Date.now(); // ✅ ADDED (unique ID)
+    const bookingId = Date.now();
 
-    setEvent({
-      ...event,
-      availableTickets: event.availableTickets - bookingData.tickets,
-    });
+    setEvent((currentEvent) => ({
+      ...currentEvent,
+      availableTickets: currentEvent.availableTickets - bookingData.tickets,
+    }));
 
     const summary = {
-      id: bookingId, // ✅ ADDED
+      id: bookingId,
       name: bookingData.name,
       email: bookingData.email,
       department: bookingData.department,
       eventName: event.eventName,
       ticketsBooked: bookingData.tickets,
-      totalAmount: bookingData.tickets * event.ticketPrice,
+      totalAmount: calculateTotal(event.ticketPrice, bookingData.tickets),
     };
 
     setBookingSummary(summary);
 
-    // ✅ ADDED (store for QR scanning)
     localStorage.setItem(`booking_${bookingId}`, JSON.stringify(summary));
   };
 
   return (
-    <div className="app-container"> {/* 👈 KEPT SAME */}
+    <div className="app-container">
       <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Login />} />
-          <Route path="/home" element={<Home />} />
+        <AuthProvider>
+          <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/home" element={<Navigate to="/" replace />} />
+          <Route path="/login" element={<Login />} />
           <Route path="/event" element={<EventPage event={event} />} />
           <Route
             path="/booking"
-            element={<BookingPage event={event} onBooking={handleBooking} />}
+            element={
+              <RequireAuth>
+                <BookingPage event={event} onBooking={handleBooking} />
+              </RequireAuth>
+            }
           />
           <Route
             path="/confirmation"
-            element={<Confirmation bookingSummary={bookingSummary} />}
+            element={
+              <RequireAuth>
+                <Confirmation bookingSummary={bookingSummary} />
+              </RequireAuth>
+            }
           />
           <Route path="/map" element={<MapPage />} />
           <Route path="/chatbot" element={<ChatPage event={event} />} />
-        </Routes>
+          <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </AuthProvider>
       </BrowserRouter>
     </div>
   );
