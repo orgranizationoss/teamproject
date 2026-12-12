@@ -1,12 +1,11 @@
 import { Link } from "react-router-dom";
-import Navbar from "../components/Navbar";
+import { EventCards } from '../mock/Pages';
 import ClubDirectory from "../components/ClubDirectory";
 import { clubs } from "../data/clubs";
 
-function Home() {
+function Home({ data }) {
   return (
     <>
-      <Navbar />
 
       <main>
         <section className="hero" aria-labelledby="hero-title">
@@ -38,12 +37,13 @@ function Home() {
           <ClubDirectory clubs={clubs} />
         </section>
 
-        <section className="empty-events" aria-labelledby="events-title">
+        <section className="home-events" aria-labelledby="events-title">
           <div>
             <h2 id="events-title">다가오는 공연</h2>
-            <p>아직 등록된 공연이 없습니다. 공식 정보가 확인되면 이곳에서 안내합니다.</p>
+            <p>담당자가 공개한 공연을 확인하고 모의 예매를 체험하세요.</p>
           </div>
-          <Link to="/booking">예약 기능 체험하기</Link>
+          <EventCards data={data} />
+          <p><Link to="/events">전체 공연 둘러보기 →</Link></p>
         </section>
       </main>
 
