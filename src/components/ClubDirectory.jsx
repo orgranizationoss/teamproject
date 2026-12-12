@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 function ClubDirectory({ clubs }) {
   return (
     <div className="club-directory">
@@ -10,6 +11,7 @@ function ClubDirectory({ clubs }) {
           <p className="club-category">{club.category}</p>
           <p className="club-description">{club.description}</p>
           <div className="club-links">
+            <Link to={`/events?club=${encodeURIComponent(club.name)}`}>등록 공연</Link>
             <a href={club.officialUrl} target="_blank" rel="noreferrer">공식 소개</a>
             {club.youtubeUrl && <a href={club.youtubeUrl} target="_blank" rel="noreferrer">YouTube</a>}
           </div>

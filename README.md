@@ -1,5 +1,14 @@
 # 🎟️ Event Ticket Booking System
 
+## Campus Stage CSS Framework
+
+Tailwind CSS 4를 사용합니다. 공연 목록·등록·예매·티켓 화면의 반응형 배치와
+공통 입력창·버튼 스타일에 적용했습니다. 기존 검정·아이보리 디자인은 유지합니다.
+설치 후 `npm run dev`로 실행할 수 있습니다.
+적용한 화면과 코드 위치는 [CSS Framework 적용 문서](docs/css-framework.md)에 정리했습니다.
+
+아래는 기반 오픈소스 프로젝트의 기존 소개입니다.
+
 <p align="center">
   <img src="https://img.shields.io/badge/React-18-blue?logo=react">
   <img src="https://img.shields.io/badge/Vite-Latest-purple?logo=vite">

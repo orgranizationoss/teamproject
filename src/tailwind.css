@@ -1,0 +1,5 @@
+/* Keep the existing base styles; only load Tailwind's theme and utilities.
+   The tw prefix avoids collisions with existing classes such as container. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme) prefix(tw);
+@import "tailwindcss/utilities.css" layer(utilities) prefix(tw) source(".");
