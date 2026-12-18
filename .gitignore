@@ -23,3 +23,19 @@ dist-ssr
 *.sln
 *.sw?
 .project
+
+# Local drafts, captures, build scripts and credentials
+/tmp/
+/output/
+/docs/final-submission-notes.md
+/docs/superpowers/
+/images/booking-confirmation.png
+/images/chatbot.png
+/images/event-map.png
+/images/home-page.png
+/images/login-page.png
+.env
+.env.*
+!.env.example
+*.pem
+*.key
