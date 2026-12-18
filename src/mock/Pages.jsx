@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import QRCode from 'react-qr-code';
+import { QRCode } from 'react-qr-code';
 import { clubs } from '../data/clubs';
 import { cancelOrder, deleteEvent, eventErrors, eventFieldLabels, hasActiveOrders, isPastEvent, occupiedSeats, publicEvents, purchase, remaining, saleError, saveEvent } from './model';
 import { readPoster } from './storage';
@@ -260,6 +260,14 @@ function TicketCode({ token }) {
   const value = `campus-stage:mock-ticket:${token}`;
   return <div className="ticket-qr">{failed ? <QRCode value={value} size={140} /> : <img width="156" height="156" src={`https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(value)}`} alt="시연용 티켓 QR" onError={() => setFailed(true)} />}<p>시연용 QR<br />실제 입장권이 아닙니다.</p>{failed && <small>외부 QR 연결 실패로 기기에서 생성했습니다.</small>}</div>;
 }
+function TicketVenue({ venue }) {
+  const [open, setOpen] = useState(false);
+  return <details className="ticket-venue" onToggle={e => setOpen(e.currentTarget.open)}>
+    <summary>공연 장소 지도 보기</summary>
+    {open && <VenueMap venue={venue} title="공연장 위치" />}
+  </details>;
+}
+
 export function Tickets({ data, mutate }) {
   const { id } = useParams(); const [error, setError] = useState(''); const [busy, setBusy] = useState(false); const [cancelId, setCancelId] = useState(null);
   const orders = id ? data.orders.filter(o => o.id === id) : [...data.orders].reverse();
@@ -271,6 +279,7 @@ export function Tickets({ data, mutate }) {
       <section><p className="eyebrow">시연용 티켓 · {o.status === 'paid' ? '모의 결제 완료' : '취소 완료'}</p><h2>{o.title}</h2><p>{dateText(o.date)} · {o.venue}</p><p>{o.seats.join(', ') || '자유석'} · {o.quantity}매 · {money(o.total)}</p><p>{o.name} · {o.email}</p><small className="order-id">주문번호 {o.id}</small>
         {o.status === 'paid' && <div className="button-row">{cancelId === o.id ? <><span>구매를 취소하고 좌석을 반환할까요?</span><button disabled={busy} onClick={() => cancel(o.id)}>취소 확정</button><button disabled={busy} onClick={() => setCancelId(null)}>유지하기</button></> : <button onClick={() => setCancelId(o.id)}>모의 구매 취소</button>}</div>}</section>
       {o.status === 'paid' ? <TicketCode token={o.token} /> : <p className="cancelled-mark">취소된 티켓<br />QR 사용 불가</p>}
+      {o.status === 'paid' && o.venue && <TicketVenue venue={o.venue} />}
     </article>; })}
   </main>;
 }
